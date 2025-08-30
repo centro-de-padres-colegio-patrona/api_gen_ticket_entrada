@@ -1,11 +1,8 @@
-from fastapi import FastAPI, Query
-from fastapi.responses import StreamingResponse
 from io import BytesIO
 from PIL import Image, ImageDraw, ImageFont
 import qrcode
 import os
 
-app = FastAPI()
 
 def gen_entrada(familia, nombre_completo, colores, correlativo, total, num_listado, curso, jornada, tipo):
     color_text = "/".join(colores)
@@ -53,17 +50,3 @@ def gen_entrada(familia, nombre_completo, colores, correlativo, total, num_lista
     img_io.seek(0)
     return img_io
 
-@app.get("/generar_ticket")
-def generar_ticket(
-    familia: str,
-    nombre_completo: str,
-    colores: list[str] = Query(...),
-    correlativo: int = Query(...),
-    total: int = Query(...),
-    num_listado: int = Query(...),
-    curso: str = Query(...),
-    jornada: str = Query(...),
-    tipo: str = Query(...)
-):
-    img = gen_entrada(familia, nombre_completo, colores, correlativo, total, num_listado, curso, jornada, tipo)
-    return StreamingResponse(img, media_type="image/png")
